@@ -125,24 +125,24 @@ Normal Operation
 
 ### 🏗️ Block Diagram
 
-![LPC2148 Mini Project](Proteus/miniproject.jpeg)
+![LPC2148 Mini Project](Images/miniproject.jpeg)
 
 
 ### 📋 Main Menu
 
-![Main Menu](Proteus/Main%20Menu.png)
+![Main Menu](Images/Main%20Menu.png)
 
 ### ⏰ RTC Menu
 
-![RTC Menu](Proteus/RTC.png)
+![RTC Menu](Images/RTC.png)
 
 ### ⚙️ Schedule Menu
 
-![Schedule Menu](Proteus/SCH.png)
+![Schedule Menu](Images/SCH.png)
 
 ### 🟢🔴 ON/OFF Configuration
 
-![ON OFF Configuration](Proteus/On_Off.png)
+![ON OFF Configuration](Images/On_Off.png)
 
 
 
@@ -548,7 +548,7 @@ LPC2148-RTC-Scheduled-Device-Control/
 
 ## 🧪 Proteus Simulation
 
-![Proteus Circuit](Proteus/LPC2148_Circuit.png)
+![Proteus Circuit](Images/LPC2148_Circuit.png)
 
 The project can be tested using Proteus.
 
