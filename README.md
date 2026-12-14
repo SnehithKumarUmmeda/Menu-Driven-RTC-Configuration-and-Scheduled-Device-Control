@@ -1,157 +1,651 @@
-# Menu-Driven RTC Configuration and Scheduled Device Control System
+# 🔧 LPC2148 Menu-Driven RTC Configuration and Scheduled Device Control System
 
-## Project Overview
+## 📌 Overview
 
-The Menu-Driven RTC Configuration and Scheduled Device Control System is an embedded automation project developed using the LPC2148 microcontroller.
+This project is a menu-driven Embedded Systems application developed using the **LPC2148 ARM7 microcontroller** and **Embedded C**.
 
-The system allows users to configure Real-Time Clock (RTC) settings and define device ON/OFF schedules through a 4×4 matrix keypad and a 16×2 LCD.
+The system uses the LPC2148 internal **Real-Time Clock (RTC)** to maintain the current time, date and day. A **16×2 LCD** displays the information, while a **4×4 matrix keypad** is used for user input and configuration.
 
-Based on the user-defined schedule, the microcontroller automatically controls the device operation.
+A configuration switch connected to **EINT0** is used to enter the configuration menu.
 
-An LED is used to indicate the ON/OFF status of the controlled device.
-## Aim
+The user can configure:
 
-To develop a menu-driven RTC configuration and scheduled device control system using the LPC2148 microcontroller.
+- ⏰ RTC Time
+- 📅 RTC Date
+- 🗓️ RTC Day
+- 🟢 Device ON Time
+- 🔴 Device OFF Time
 
-## Objectives
+The system continuously compares the current RTC time with the programmed schedule and automatically controls the connected **LED/device**.
 
-1. Display the current date and time on a 16×2 LCD.
-2. Allow users to modify RTC settings using a 4×4 matrix keypad.
-3. Provide functionality to configure device ON and OFF times.
-4. Automatically control a device according to the configured schedule.
-5. Validate RTC and scheduling inputs to prevent invalid configurations.
+---
 
-## Hardware Requirements
+## 🎯 Objective
 
-- LPC2148 Microcontroller
-- 16×2 LCD Display
-- 4×4 Matrix Keypad
-- LED
-- Configuration Switch
-- USB-to-UART Converter / DB-9 Cable
+The main objective of this project is to develop a simple time-based device control system using the LPC2148 microcontroller.
 
-## Software Requirements
+The project combines:
 
-- Embedded C Programming
-- Keil µVision IDE
-- Flash Magic
+- ⏰ RTC-based time management
+- 📋 Menu-driven configuration
+- ⌨️ Keypad-based user interaction
+- 🔘 External interrupt-based menu access
+- ⚙️ Programmable ON/OFF scheduling
+- 💡 Automatic device control
+- 📅 Date and time validation
+- 🧩 Modular Embedded C implementation
 
-## Project Workflow
+---
 
-### 1. System Initialization
+## ⚙️ Key Features
 
-At startup, the LPC2148 initializes the RTC, LCD, keypad, configuration switch, and device output. The device remains OFF until a valid RTC time and operating schedule are available.
+| Feature | Description |
+|---|---|
+| ⏰ RTC Clock | Maintains current time and date |
+| 📺 LCD Display | Displays time, date, day and menu information |
+| ⌨️ Keypad | Provides user input and configuration |
+| 🔘 EINT0 | Opens the configuration menu |
+| ⚙️ Schedule | Allows ON/OFF time configuration |
+| 💡 Device Control | Automatically controls the LED/device |
+| 🌙 Midnight Schedule | Supports schedules crossing midnight |
+| 📅 Date Validation | Checks valid dates |
+| 🗓️ Leap-Year Validation | Handles February 29 correctly |
+| 🧩 Modular Design | Uses separate application and driver modules |
 
-### 2. RTC Display
+---
 
-The RTC maintains the current time, day, and date. The controller periodically reads the RTC information and displays it on the LCD.
+## 🧰 Hardware
 
-### 3. Menu-Driven Configuration
+- 🔧 LPC2148 ARM7 Microcontroller
+- 📺 16×2 LCD
+- ⌨️ 4×4 Matrix Keypad
+- 💡 LED / Device
+- 🔘 Configuration Switch
+- ⏰ Internal RTC
+- 🎛️ 10K Potentiometer
+- 🔩 330Ω Resistor
+- 🔌 Power Supply
 
-Pressing the dedicated configuration switch activates the menu interface.
+---
 
-The LCD displays three options:
+## 💻 Software Tools
 
-- Edit RTC
-- Edit Device ON/OFF Times
-- Exit
+- 🛠️ Keil µVision
+- 💻 Embedded C
+- 🧪 Proteus
 
-The configuration switch is connected to an external interrupt input. The interrupt service routine only records the configuration request, while the main program handles menu navigation and keypad interaction.
+---
 
-### 4. RTC Configuration
+## 🧠 System Architecture
 
-The user can modify:
+The **LPC2148** acts as the main controller of the system.
+
+### Inputs
+
+- ⏰ Internal RTC
+- ⌨️ 4×4 Matrix Keypad
+- 🔘 EINT0 Configuration Switch
+
+### Outputs
+
+- 📺 16×2 LCD
+- 💡 LED / Device
+
+### Overall Working Flow
+
+```text
+RTC
+ ↓
+Current Time
+ ↓
+Schedule Comparison
+ ↓
+LED / Device ON or OFF
+```
+
+### Configuration Flow
+
+```text
+Configuration Switch
+        ↓
+      EINT0
+        ↓
+Configuration Menu
+        ↓
+   Keypad Input
+        ↓
+RTC / Schedule Settings
+        ↓
+Normal Operation
+```
+
+---
+
+## 🖼️ Project Images
+
+### 🏗️ Block Diagram
+
+![LPC2148 Mini Project](Proteus/miniproject.jpeg)
+
+
+### 📋 Main Menu
+
+![Main Menu](Proteus/Main%20Menu.png)
+
+### ⏰ RTC Menu
+
+![RTC Menu](Proteus/RTC.png)
+
+### ⚙️ Schedule Menu
+
+![Schedule Menu](Proteus/SCH.png)
+
+### 🟢🔴 ON/OFF Configuration
+
+![ON OFF Configuration](Proteus/On_Off.png)
+
+
+
+## 🔌 Hardware Connections
+
+### 📺 LCD Interface
+
+The 16×2 LCD is connected in **8-bit mode**.
+
+| LCD Signal | LPC2148 Connection |
+|---|---|
+| D0 | P0.8 |
+| D1 | P0.9 |
+| D2 | P0.10 |
+| D3 | P0.11 |
+| D4 | P0.12 |
+| D5 | P0.13 |
+| D6 | P0.14 |
+| D7 | P0.15 |
+| RS | P0.16 |
+| RW | P0.17 |
+| EN | P0.18 |
+
+The LCD is used to display:
+
+- Current time
+- Current date
+- Day
+- Menu options
+- Schedule information
+- Status messages
+
+### ⌨️ 4×4 Matrix Keypad
+
+The keypad is used for:
+
+- Menu selection
+- Numeric input
+- RTC configuration
+- Schedule configuration
+- Menu navigation
+
+The keypad uses row-column scanning to detect the pressed key.
+
+### 🔘 Configuration Switch
+
+| Device | LPC2148 Pin | Function |
+|---|---|---|
+| Configuration Switch | P0.1 | EINT0 menu request |
+
+When the switch is pressed, an external interrupt is generated. The interrupt sets the `menu_request` flag, and the main program handles the menu operation.
+
+---
+
+## ⏰ RTC Management
+
+The LPC2148 internal RTC maintains:
 
 - Hour
 - Minute
 - Second
-- Day
+- Date
+- Month
+- Year
+- Day of week
+
+### Valid Time Range
+
+| Parameter | Valid Range |
+|---|---|
+| Hour | 0–23 |
+| Minute | 0–59 |
+| Second | 0–59 |
+| Month | 1–12 |
+
+The system validates the entered values before updating the RTC.
+
+---
+
+## 📋 Menu System
+
+### Main Menu
+
+```text
+1. RTC
+2. SCH
+3. EXIT
+```
+
+### RTC Menu
+
+```text
+1. TIME
+2. DATE
+3. DAY
+4. BACK
+```
+
+### Time Menu
+
+```text
+1. HR
+2. MIN
+3. SEC
+4. BACK
+```
+
+The user can separately configure:
+
+- Hour
+- Minute
+- Second
+
+### Date Menu
+
+```text
+1. DATE
+2. MONTH
+3. YEAR
+4. BACK
+```
+
+The user can separately configure:
+
 - Date
 - Month
 - Year
 
-The controller validates the entered values, including the number of days in each month and leap-year conditions, before updating the RTC.
+### Day Menu
 
-### 5. Device Schedule Configuration
+```text
+0S 1M 2T 3W
+4T 5F 6S 7B
+```
 
-The user can configure device activation and deactivation times through the keypad.
+```text
+0 → Sunday
+1 → Monday
+2 → Tuesday
+3 → Wednesday
+4 → Thursday
+5 → Friday
+6 → Saturday
+7 → Back
+```
 
-The system validates the entered times before accepting the schedule.
+### Schedule Menu
 
-- ON time is inclusive.
-- OFF time is exclusive.
-- Identical ON and OFF times are rejected.
-- Overnight schedules are supported.
+```text
+1. ON
+2. OFF
+3. BACK
+```
+
+The ON and OFF times can be configured separately.
+
+---
+
+## ⚙️ Schedule Management
+
+The user can configure:
+
+```text
+ON Time
+OFF Time
+```
+
+The current RTC time is continuously compared with the programmed schedule.
+
+### 🟢 Normal Schedule
 
 Example:
 
-| Parameter | Time |
+```text
+ON  = 09:00
+OFF = 17:00
+```
+
+Expected operation:
+
+```text
+08:59 → OFF
+09:00 → ON
+12:00 → ON
+16:59 → ON
+17:00 → OFF
+```
+
+The ON time is included and the OFF time is excluded.
+
+### 🌙 Midnight-Crossing Schedule
+
+The system also supports schedules where the ON time is later than the OFF time.
+
+Example:
+
+```text
+ON  = 22:00
+OFF = 06:00
+```
+
+Expected operation:
+
+```text
+21:59 → OFF
+22:00 → ON
+23:59 → ON
+00:00 → ON
+05:59 → ON
+06:00 → OFF
+```
+
+This allows the device to operate across midnight.
+
+### 🚫 Same ON/OFF Time
+
+If:
+
+```text
+ON  = 09:00
+OFF = 09:00
+```
+
+the schedule is rejected because both times are identical.
+
+---
+
+## 🛡️ Input Validation
+
+The project validates important user inputs before accepting them.
+
+### Time Validation
+
+```text
+Hour   : 0–23
+Minute : 0–59
+Second : 0–59
+```
+
+### Date Validation
+
+The system checks the valid number of days according to the selected month.
+
+Examples:
+
+```text
+30/04       → Valid
+31/04       → Invalid
+28/02       → Valid
+29/02/2028  → Valid
+29/02/2027  → Invalid
+```
+
+### 🗓️ Leap-Year Validation
+
+The project checks leap years before accepting February 29.
+
+```c
+(year % 400 == 0) ||
+((year % 4 == 0) && (year % 100 != 0))
+```
+
+---
+
+## 🔘 EINT0 External Interrupt
+
+The configuration switch is connected to:
+
+```text
+P0.1 → EINT0
+```
+
+When the switch is pressed:
+
+```text
+Configuration Switch
+        ↓
+      EINT0
+        ↓
+       ISR
+        ↓
+menu_request = 1
+        ↓
+Clear Interrupt
+        ↓
+Main Program
+        ↓
+Configuration Menu
+```
+
+The ISR only handles the interrupt request. The main program performs the menu and keypad operations.
+
+This keeps the interrupt service routine short and simple.
+
+---
+
+## 🔄 Working Principle
+
+1. The LPC2148 initializes the required peripherals.
+2. The RTC maintains the current time and date.
+3. The LCD displays the current RTC information.
+4. The main loop reads the current RTC time.
+5. The schedule is checked continuously.
+6. The LED/device is turned ON or OFF according to the schedule.
+7. When the EINT0 switch is pressed, an interrupt is generated.
+8. The EINT0 ISR sets the `menu_request` flag.
+9. The main program detects the flag and opens the menu.
+10. The user configures the RTC or schedule using the keypad.
+11. After configuration, the system returns to normal operation.
+
+---
+
+## 🔄 Main Program Flow
+
+```text
+Initialize Peripherals
+        ↓
+Read RTC
+        ↓
+Display Time and Date
+        ↓
+Check Schedule
+        ↓
+Control LED / Device
+        ↓
+Check EINT0 Request
+        ↓
+Open Menu if Requested
+        ↓
+Configure RTC / Schedule
+        ↓
+Return to Normal Operation
+```
+
+---
+
+## 🧩 Software Modules
+
+| Module | Responsibility |
 |---|---|
-| Device ON | 09:00:00 |
-| Device OFF | 17:00:00 |
+| `output.c` | Main application, menu and EINT0 handling |
+| `LCD.c` | LCD interface and display operations |
+| `KPM.c` | Keypad scanning and numeric input |
+| `RTCLOCK.c` | RTC initialization and time/date handling |
+| `schedule.c` | ON/OFF schedule processing |
+| `delay.c` | Delay functions |
 
-The device operates from 09:00:00 until just before 17:00:00.
+---
 
-Overnight scheduling is also supported. For example, a schedule from 22:00:00 to 06:00:00 operates across midnight.
+## 📁 Project Structure
 
-### 6. Automatic Device Control
+```text
+LPC2148-RTC-Scheduled-Device-Control/
+│
+├── Source/
+│   ├── output.c
+│   ├── LCD.c
+│   ├── LCD.h
+│   ├── lcd_defines.h
+│   ├── KPM.c
+│   ├── kpm.h
+│   ├── KPM_defines.h
+│   ├── RTCLOCK.c
+│   ├── rtclock.h
+│   ├── schedule.c
+│   ├── schedule.h
+│   ├── delay.c
+│   └── delay.h
+│
+├── Proteus/
+│   ├── LPC2148_Circuit.png
+│   └── mini project.jpeg
+│
+├── Hardware/
+│   ├── Hardware_Setup.jpeg
+│   └── LCD.jpeg
+│
+└── README.md
+```
 
-The controller continuously compares the current RTC time with the configured operating schedule.
+---
 
-- When the ON time is reached, the LED turns ON.
-- When the OFF time is reached, the LED turns OFF.
-- Outside the scheduled operating period, the LED remains OFF.
+## 🧪 Testing
 
-The schedule repeats daily.
-## Key Features
+| Test Case | Expected Result |
+|---|---|
+| Valid time | Accepted |
+| Invalid hour | Rejected |
+| Invalid minute | Rejected |
+| Valid date | Accepted |
+| Invalid date | Rejected |
+| Leap-year date | Accepted when valid |
+| Normal schedule | Device operates correctly |
+| Midnight schedule | Device operates across midnight |
+| Same ON/OFF time | Schedule rejected |
+| EINT0 switch | Configuration menu opens |
+| RTC BACK | Returns to Main Menu |
+| Time BACK | Returns to RTC Menu |
+| Date BACK | Returns to RTC Menu |
+| Day BACK | Returns to RTC Menu |
 
-- Menu-driven user interface
-- RTC configuration through a 4×4 keypad
-- Real-time clock display on LCD
-- Configurable device ON/OFF scheduling
-- Automatic device control
-- Input validation
-- Leap-year and date validation
-- Overnight scheduling support
-- External interrupt-based configuration request
+---
 
-## Applications
+## 🧪 Proteus Simulation
 
-- Home automation
-- Scheduled lighting systems
-- Industrial equipment scheduling
-- Automatic appliance control
-- Time-based embedded automation
+![Proteus Circuit](Proteus/LPC2148_Circuit.png)
 
-## Future Enhancements
+The project can be tested using Proteus.
 
-- EEPROM-based schedule storage
-- Multiple device scheduling
-- Relay-based AC appliance control
-- User-configurable weekly schedules
-- Password-protected configuration
+### Simulation Steps
 
-## Technologies Used
+1. Open the project in Keil µVision.
+2. Build the project.
+3. Generate the HEX file.
+4. Open the Proteus circuit.
+5. Load the HEX file into LPC2148.
+6. Start the simulation.
+7. Test the LCD, keypad, RTC, switch and LED/device.
+8. Configure the RTC and schedule.
+9. Verify automatic device control.
 
-| Component | Technology |
+---
 
-| Microcontroller | LPC2148 |
-| Programming Language | Embedded C |
+## 📊 Project Demonstration
+
+The project demonstrates:
+
+- ⏰ RTC time and date display
+- 📋 Menu-based configuration
+- ⌨️ Keypad-based input
+- 🔘 EINT0-based menu access
+- ⚙️ ON/OFF schedule configuration
+- 💡 Automatic LED/device control
+- 🌙 Midnight-crossing schedule
+- 📅 Date validation
+- 🗓️ Leap-year validation
+- 🧪 Proteus simulation
+
+---
+
+
+
+
+---
+
+## 🛠️ Technologies Used
+
+| Category | Technology |
+|---|---|
+| Microcontroller | LPC2148 ARM7 |
+| Programming | Embedded C |
 | Display | 16×2 LCD |
 | Input | 4×4 Matrix Keypad |
-| Timing | Internal RTC |
-| IDE | Keil µVision |
-| Programming Tool | Flash Magic |
+| Time Management | LPC2148 Internal RTC |
+| Interrupt | EINT0 |
+| Output | LED / Device |
+| Development | Keil µVision |
+| Simulation | Proteus |
 
-## Author
+---
 
-Snehith Kumar
+## 🚀 Future Improvements
 
-Embedded Systems | LPC2148 | Embedded C
+The project can be extended with:
 
+- 📅 Multiple ON/OFF schedules
+- 🗓️ Weekday-based scheduling
+- 💾 EEPROM/Flash-based schedule storage
+- 📡 UART-based configuration
+- 🔐 Password protection
+- 🔌 Relay-based appliance control
+- 📱 Remote monitoring
+- 📊 Event logging
 
+---
 
+## 🎓 Learning Outcomes
 
-- Embedded C Programming
-- Keil µVision IDE
-- Flash Magic
+This project provided practical experience with:
+
+- Embedded C programming
+- ARM7 / LPC2148 programming
+- GPIO configuration
+- RTC programming
+- LCD interfacing
+- Matrix keypad interfacing
+- External interrupt handling
+- Schedule-based device control
+- Date and time validation
+- Hardware/software integration
+- Keil µVision
+- Proteus simulation
+
+---
+
+## ⭐ Project Summary
+
+The **LPC2148 Menu-Driven RTC Configuration and Scheduled Device Control System** demonstrates how an ARM7 microcontroller can maintain real-time information, accept user settings, and automatically control a device based on a programmed schedule.
+
+The project combines **RTC, LCD, keypad, GPIO, EINT0, Embedded C and scheduled device control** into a practical Embedded Systems application.
+
+---
+
+## 👨‍💻 Author
+
+**UMMEDA SNEHITH KUMAR**
